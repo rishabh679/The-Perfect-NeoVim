@@ -475,7 +475,7 @@ vim.pack.add({
   -- Language Server Protocols
 	"https://www.github.com/neovim/nvim-lspconfig",
 	"https://github.com/mason-org/mason.nvim",
-
+	"https://github.com/creativenull/efmls-configs-nvim",
 
 })
 
@@ -496,7 +496,7 @@ packadd("nvim-treesitter")
 
 packadd("nvim-lspconfig")
 packadd("mason.nvim")
-
+packadd("efmls-configs-nvim")
 
 -- config install plugins
 
@@ -830,27 +830,41 @@ vim.lsp.config("ts_ls", {})
 vim.lsp.config("gopls", {})
 vim.lsp.config("clangd", {})
 
-do
-	local luacheck = require("efmls-configs.linters.luacheck")
-	local stylua = require("efmls-configs.formatters.stylua")
 
+-- efmls config
+
+
+do
+	local luacheck = require("efmls-configs.linters.luacheck") -- for lining
+	local stylua = require("efmls-configs.formatters.stylua") --for formatting
+
+  -- for pythoin flake8 is linter and black is formatter
 	local flake8 = require("efmls-configs.linters.flake8")
 	local black = require("efmls-configs.formatters.black")
 
-	local prettier_d = require("efmls-configs.formatters.prettier_d")
-	local eslint_d = require("efmls-configs.linters.eslint_d")
 
+  -- prettier is formatter for many diffrent web langs like js, json, css
+	local prettier_d = require("efmls-configs.formatters.prettier_d")
+	local eslint_d = require("efmls-configs.linters.eslint_d") --linter
+
+   -- for json we have this formatter fix json
 	local fixjson = require("efmls-configs.formatters.fixjson")
 
+
+  -- for bash we have shellcheck - for linter and shfmt formatter
 	local shellcheck = require("efmls-configs.linters.shellcheck")
 	local shfmt = require("efmls-configs.formatters.shfmt")
 
+
+  -- for c and c like langs
 	local cpplint = require("efmls-configs.linters.cpplint")
 	local clangfmt = require("efmls-configs.formatters.clang_format")
 
 	local go_revive = require("efmls-configs.linters.go_revive")
 	local gofumpt = require("efmls-configs.formatters.gofumpt")
 
+
+  -- these are the filetypes for which we want linting and formatting
 	vim.lsp.config("efm", {
 		filetypes = {
 			"c",
@@ -871,6 +885,7 @@ do
 			"vue",
 			"svelte",
 		},
+      -- here we are passing specific formatter which we will be using each language
 		init_options = { documentFormatting = true },
 		settings = {
 			languages = {
@@ -908,3 +923,4 @@ vim.lsp.enable({
 	"clangd", --c language
 	"efm",
 })
+
