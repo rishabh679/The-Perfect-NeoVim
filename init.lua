@@ -292,7 +292,6 @@ vim.keymap.set("n", "<leader>td", function()
 	vim.diagnostic.enable(not vim.diagnostic.is_enabled())
 end, { desc = "Toggle diagnostics" })
 
-
 -- ============================================================================
 -- KEYMAPS
 -- ============================================================================
@@ -351,7 +350,6 @@ end, { desc = "Copy full file path" })
 vim.keymap.set("n", "<leader>td", function()
 	vim.diagnostic.enable(not vim.diagnostic.is_enabled())
 end, { desc = "Toggle diagnostics" })
-
 
 -- ============================================================================
 -- AUTOCMDS
@@ -455,28 +453,30 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
-
-
 -- Install the pluginns and call it
 -- ============================================================================
 -- PLUGINS (vim.pack)
 -- ============================================================================
 vim.pack.add({
-  "https://github.com/nvim-mini/mini.nvim.git",
+	"https://github.com/nvim-mini/mini.nvim.git",
 	"https://www.github.com/ibhagwan/fzf-lua",
 	"https://www.github.com/nvim-tree/nvim-tree.lua",
 	"https://www.github.com/lewis6991/gitsigns.nvim",
-  {
+	{
 		src = "https://github.com/nvim-treesitter/nvim-treesitter",
 		branch = "main", --we are using new main branch because it's api changd
 		build = ":TSUpdate",
 	},
 
-  -- Language Server Protocols
+	-- Language Server Protocols
 	"https://www.github.com/neovim/nvim-lspconfig",
 	"https://github.com/mason-org/mason.nvim",
 	"https://github.com/creativenull/efmls-configs-nvim",
-
+	{
+		src = "https://github.com/saghen/blink.cmp",
+		version = vim.version.range("1.*"),
+	},
+	"https://github.com/L3MON4D3/LuaSnip",
 })
 
 local function packadd(name)
@@ -491,12 +491,13 @@ packadd("mini.nvim")
 packadd("gitsigns.nvim")
 packadd("nvim-treesitter")
 
-
 -- LSP
 
 packadd("nvim-lspconfig")
 packadd("mason.nvim")
 packadd("efmls-configs-nvim")
+packadd("blink.cmp")
+packadd("LuaSnip")
 
 -- config install plugins
 
@@ -521,8 +522,6 @@ vim.keymap.set("n", "<leader>e", function()
 	require("nvim-tree.api").tree.toggle()
 end, { desc = "Toggle NvimTree" })
 
-
-
 -- fzf-lua config
 
 require("fzf-lua").setup({})
@@ -546,7 +545,6 @@ vim.keymap.set("n", "<leader>fX", function()
 	require("fzf-lua").diagnostics_workspace()
 end, { desc = "FZF Diagnostics Workspace" })
 
-
 -- mini.nvim config
 
 require("mini.ai").setup({})
@@ -560,8 +558,6 @@ require("mini.trailspace").setup({})
 require("mini.bufremove").setup({})
 require("mini.notify").setup({})
 require("mini.icons").setup({})
-
-
 
 -- gitsigns.nvim config
 
@@ -577,7 +573,6 @@ require("gitsigns").setup({
 	signcolumn = true,
 	current_line_blame = false,
 })
-
 
 vim.keymap.set("n", "]h", function()
 	require("gitsigns").next_hunk()
@@ -603,7 +598,6 @@ end, { desc = "Toggle inline blame" })
 vim.keymap.set("n", "<leader>hd", function()
 	require("gitsigns").diffthis()
 end, { desc = "Diff this" })
-
 
 -- nvim-treesitter config
 
@@ -787,6 +781,8 @@ vim.keymap.set("n", "<leader>q", function()
 end, { desc = "Open diagnostic list" })
 vim.keymap.set("n", "<leader>dl", vim.diagnostic.open_float, { desc = "Show line diagnostics" })
 
+-- blink.cmp config
+
 require("blink.cmp").setup({
 	keymap = {
 		preset = "none",
@@ -830,41 +826,35 @@ vim.lsp.config("ts_ls", {})
 vim.lsp.config("gopls", {})
 vim.lsp.config("clangd", {})
 
-
 -- efmls config
-
 
 do
 	local luacheck = require("efmls-configs.linters.luacheck") -- for lining
 	local stylua = require("efmls-configs.formatters.stylua") --for formatting
 
-  -- for pythoin flake8 is linter and black is formatter
+	-- for pythoin flake8 is linter and black is formatter
 	local flake8 = require("efmls-configs.linters.flake8")
 	local black = require("efmls-configs.formatters.black")
 
-
-  -- prettier is formatter for many diffrent web langs like js, json, css
+	-- prettier is formatter for many diffrent web langs like js, json, css
 	local prettier_d = require("efmls-configs.formatters.prettier_d")
 	local eslint_d = require("efmls-configs.linters.eslint_d") --linter
 
-   -- for json we have this formatter fix json
+	-- for json we have this formatter fix json
 	local fixjson = require("efmls-configs.formatters.fixjson")
 
-
-  -- for bash we have shellcheck - for linter and shfmt formatter
+	-- for bash we have shellcheck - for linter and shfmt formatter
 	local shellcheck = require("efmls-configs.linters.shellcheck")
 	local shfmt = require("efmls-configs.formatters.shfmt")
 
-
-  -- for c and c like langs
+	-- for c and c like langs
 	local cpplint = require("efmls-configs.linters.cpplint")
 	local clangfmt = require("efmls-configs.formatters.clang_format")
 
 	local go_revive = require("efmls-configs.linters.go_revive")
 	local gofumpt = require("efmls-configs.formatters.gofumpt")
 
-
-  -- these are the filetypes for which we want linting and formatting
+	-- these are the filetypes for which we want linting and formatting
 	vim.lsp.config("efm", {
 		filetypes = {
 			"c",
@@ -885,7 +875,7 @@ do
 			"vue",
 			"svelte",
 		},
-      -- here we are passing specific formatter which we will be using each language
+		-- here we are passing specific formatter which we will be using each language
 		init_options = { documentFormatting = true },
 		settings = {
 			languages = {
@@ -911,7 +901,6 @@ do
 	})
 end
 
-
 -- we need to make sure we install all these language server, we will do that using mason
 
 vim.lsp.enable({
@@ -924,3 +913,93 @@ vim.lsp.enable({
 	"efm",
 })
 
+-- ============================================================================
+-- FLOATING TERMINAL
+-- ============================================================================
+vim.api.nvim_create_autocmd("TermClose", {
+	group = augroup,
+	callback = function()
+		if vim.v.event.status == 0 then
+			vim.api.nvim_buf_delete(0, {})
+		end
+	end,
+})
+
+vim.api.nvim_create_autocmd("TermOpen", {
+	group = augroup,
+	callback = function()
+		vim.opt_local.number = false
+		vim.opt_local.relativenumber = false
+		vim.opt_local.signcolumn = "no"
+	end,
+})
+
+local terminal_state = { buf = nil, win = nil, is_open = false }
+
+-- fn to create a floating terminal
+local function FloatingTerminal()
+	if terminal_state.is_open and terminal_state.win and vim.api.nvim_win_is_valid(terminal_state.win) then
+		vim.api.nvim_win_close(terminal_state.win, false)
+		terminal_state.is_open = false
+		return
+	end
+
+	if not terminal_state.buf or not vim.api.nvim_buf_is_valid(terminal_state.buf) then
+		terminal_state.buf = vim.api.nvim_create_buf(false, true)
+		vim.bo[terminal_state.buf].bufhidden = "hide"
+	end
+
+	local width = math.floor(vim.o.columns * 0.8) -- floating terminal original ke width ka 80% pe hoga
+	local height = math.floor(vim.o.lines * 0.8) -- aur height ka bhi 80% pe hoga
+	local row = math.floor((vim.o.lines - height) / 2)
+	local col = math.floor((vim.o.columns - width) / 2)
+
+	terminal_state.win = vim.api.nvim_open_win(terminal_state.buf, true, {
+		relative = "editor",
+		width = width,
+		height = height,
+		row = row,
+		col = col,
+		style = "minimal",
+		border = "rounded",
+	})
+
+	vim.wo[terminal_state.win].winblend = 0
+	vim.wo[terminal_state.win].winhighlight = "Normal:FloatingTermNormal,FloatBorder:FloatingTermBorder"
+	vim.api.nvim_set_hl(0, "FloatingTermNormal", { bg = "none" })
+	vim.api.nvim_set_hl(0, "FloatingTermBorder", { bg = "none" })
+
+	local has_terminal = false
+	local lines = vim.api.nvim_buf_get_lines(terminal_state.buf, 0, -1, false)
+	for _, line in ipairs(lines) do
+		if line ~= "" then
+			has_terminal = true
+			break
+		end
+	end
+	if not has_terminal then
+		vim.fn.termopen(os.getenv("SHELL"))
+	end
+
+	terminal_state.is_open = true
+	vim.cmd("startinsert")
+
+	vim.api.nvim_create_autocmd("BufLeave", {
+		buffer = terminal_state.buf,
+		callback = function()
+			if terminal_state.is_open and terminal_state.win and vim.api.nvim_win_is_valid(terminal_state.win) then
+				vim.api.nvim_win_close(terminal_state.win, false)
+				terminal_state.is_open = false
+			end
+		end,
+		once = true,
+	})
+end
+
+vim.keymap.set("n", "<leader>t", FloatingTerminal, { noremap = true, silent = true, desc = "Toggle floating terminal" }) --to bring floating terminal SPACE + t
+vim.keymap.set("t", "<Esc>", function() -- press Esc to close the floating terminal
+	if terminal_state.is_open and terminal_state.win and vim.api.nvim_win_is_valid(terminal_state.win) then
+		vim.api.nvim_win_close(terminal_state.win, false)
+		terminal_state.is_open = false
+	end
+end, { noremap = true, silent = true, desc = "Close floating terminal" })
